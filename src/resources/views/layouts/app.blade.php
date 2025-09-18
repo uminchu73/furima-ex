@@ -35,7 +35,7 @@
                     <li class="header-nav__item">
                         <form action="/search" class="search-form" method="get">
                             <div class="search-item">
-                                <input class="search-item__input" type="text" name="keyword" placeholder="何をお探しですか？" value="{{ request('keyword') }}" />
+                                <input class="search-item__input" type="text" name="keyword" placeholder="なにをお探しですか？" value="{{ request('keyword') }}" />
                                 <input type="hidden" name="tab" value="{{ request('tab', 'all') }}">
                             </div>
                         </form>
