@@ -21,6 +21,7 @@ class CreatePurchasesTable extends Migration
             $table->tinyInteger('payment_method');//1=コンビニ, 2=カード
             $table->timestamp('purchased_at')->nullable();
             $table->timestamps();
+            $table->unique(['user_id', 'item_id']);
         });
     }
 

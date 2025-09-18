@@ -176,36 +176,4 @@ class Item extends Model
     {
         return self::latest()->excludeOwn($userId)->get();
     }
-
-
-    /**
-     * Checkout セッション
-     */
-    public function createStripeSession(int $paymentMethod, $successUrl, $cancelUrl)
-    {
-        \Stripe\Stripe::setApiKey(config('services.stripe.secret'));
-
-        $map = [
-            1 => 'konbini',
-            2 => 'card',
-        ];
-
-        $stripePaymentMethod = $map[$paymentMethod] ?? 'card';
-
-        return \Stripe\Checkout\Session::create([
-            'payment_method_types' => [$stripePaymentMethod],
-            'line_items' => [[
-                'price_data' => [
-                    'currency' => 'jpy',
-                    'product_data' => ['name' => $this->title],
-                    'unit_amount' => $this->price,
-                ],
-                'quantity' => 1,
-            ]],
-            'mode' => 'payment',
-            'success_url' => $successUrl,
-            'cancel_url' => $cancelUrl,
-        ]);
-    }
-
 }

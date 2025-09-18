@@ -41,4 +41,38 @@ class Purchase extends Model
         return $this->belongsTo(Address::class);
     }
 
+    /**
+     * Checkout セッション
+     */
+    public function createStripeSession(int $paymentMethod, $successUrl, $cancelUrl)
+    {
+        // リレーションロード
+        $this->load('item');
+
+        \Stripe\Stripe::setApiKey(config('services.stripe.secret'));
+
+        $map = [
+            1 => 'konbini',
+            2 => 'card',
+        ];
+
+        $stripePaymentMethod = $map[$paymentMethod] ?? 'card';
+
+        return \Stripe\Checkout\Session::create([
+            'payment_method_types' => [$stripePaymentMethod],
+            'line_items' => [[
+                'price_data' => [
+                    'currency' => 'jpy',
+                    'product_data' => ['name' => $this->item->title],
+                    'unit_amount' => $this->item->price,
+                ],
+                'quantity' => 1,
+            ]],
+            'mode' => 'payment',
+            'success_url' => $successUrl,
+            'cancel_url' => $cancelUrl,
+        ]);
+    }
+
+
 }
